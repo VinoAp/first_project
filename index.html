@@ -302,6 +302,36 @@
             }
         }
 
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutLeft {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+
+        .frase-texto.saliendo {
+            animation: slideOutLeft 0.5s ease-in;
+        }
+
+        .frase-texto.entrando {
+            animation: slideInRight 0.5s ease-out;
+        }
+
         .frase-container:hover {
             animation: pulse 0.6s ease-in-out;
             border-color: rgba(0, 212, 255, 0.6);
@@ -363,8 +393,6 @@
             </div>
 
             <div class="controles-frases">
-                <button class="btn-siguiente" id="btnAnterior">← Anterior</button>
-                <button class="btn-siguiente" id="btnSiguiente">Siguiente →</button>
                 <button class="btn-volver" id="btnVolver">Volver</button>
             </div>
 
@@ -397,13 +425,13 @@
         const vistaFrases = document.getElementById('vistaFrases');
         const inputNombre = document.getElementById('inputNombre');
         const btnEnter = document.getElementById('btnEnter');
-        const btnAnterior = document.getElementById('btnAnterior');
-        const btnSiguiente = document.getElementById('btnSiguiente');
         const btnVolver = document.getElementById('btnVolver');
         const fraseActual = document.getElementById('fraseActual');
         const nombreMostrado = document.getElementById('nombreMostrado');
         const contador = document.getElementById('contador');
         const totalFrases = document.getElementById('totalFrases');
+
+        let intervaloFrases = null;
 
         // Actualizar total de frases
         totalFrases.textContent = frases.length;
@@ -414,18 +442,6 @@
             if (e.key === 'Enter') {
                 irAFrases();
             }
-        });
-
-        // Evento para mostrar siguiente frase
-        btnSiguiente.addEventListener('click', () => {
-            indiceActual = (indiceActual + 1) % frases.length;
-            mostrarFrase();
-        });
-
-        // Evento para mostrar frase anterior
-        btnAnterior.addEventListener('click', () => {
-            indiceActual = (indiceActual - 1 + frases.length) % frases.length;
-            mostrarFrase();
         });
 
         // Evento para volver a la entrada
@@ -447,26 +463,54 @@
             // Mostrar nombre y primera frase
             nombreMostrado.textContent = `¡Hola, ${nombrePersona}! 🎉`;
             indiceActual = 0;
-            mostrarFrase();
-        }
-
-        function mostrarFrase() {
+            fraseActual.classList.remove('saliendo');
+            fraseActual.classList.add('entrando');
             fraseActual.textContent = frases[indiceActual];
             contador.textContent = indiceActual + 1;
             
-            // Pequeña animación al cambiar frase
-            fraseActual.style.animation = 'none';
+            // Iniciar rotación automática de frases
+            iniciarRotacionFrases();
+        }
+
+        function mostrarFrase() {
+            // Agregar animación de salida
+            fraseActual.classList.remove('entrando');
+            fraseActual.classList.add('saliendo');
+            
+            // Cambiar frase y agregar animación de entrada
             setTimeout(() => {
-                fraseActual.style.animation = 'fadeIn 0.6s ease-in';
-            }, 10);
+                fraseActual.textContent = frases[indiceActual];
+                fraseActual.classList.remove('saliendo');
+                fraseActual.classList.add('entrando');
+                contador.textContent = indiceActual + 1;
+            }, 250);
+        }
+
+        function iniciarRotacionFrases() {
+            // Cambiar frase cada 5 segundos
+            intervaloFrases = setInterval(() => {
+                indiceActual = (indiceActual + 1) % frases.length;
+                mostrarFrase();
+            }, 5000);
+        }
+
+        function detenerRotacionFrases() {
+            if (intervaloFrases) {
+                clearInterval(intervaloFrases);
+                intervaloFrases = null;
+            }
         }
 
         function volver() {
+            // Detener rotación de frases
+            detenerRotacionFrases();
+            
             vistaFrases.classList.add('hidden');
             vistaEntrada.classList.remove('hidden');
             inputNombre.value = '';
             inputNombre.focus();
             indiceActual = 0;
+            fraseActual.classList.remove('saliendo', 'entrando');
         }
 
         // Enfocar el input al cargar
