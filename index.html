@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frases Alentadoras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animación de fondo */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* VISTA 1: Entrada de nombre */
+        .vista-entrada {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .vista-entrada.hidden {
+            display: none;
+        }
+
+        .container-entrada {
+            text-align: center;
+            background: rgba(15, 32, 39, 0.8);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .titulo-entrada {
+            font-size: 2.5rem;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .subtitulo-entrada {
+            font-size: 1.1rem;
+            color: #b0e0e6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeIn 1.2s ease-in 0.3s both;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.4s ease-in 0.5s both;
+        }
+
+        .input-nombre {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-nombre::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-nombre:focus {
+            border-color: #00ffff;
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .btn-enter {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #0f2027;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+            animation: fadeIn 1.4s ease-in 0.5s both;
+        }
+
+        .btn-enter:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-enter:active {
+            transform: translateY(-1px);
+        }
+
+        /* VISTA 2: Frases alentadoras */
+        .vista-frases {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .vista-frases.hidden {
+            display: none;
+        }
+
+        .container-frases {
+            text-align: center;
+            background: rgba(15, 32, 39, 0.8);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 700px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .nombre-mostrado {
+            font-size: 2rem;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            animation: slideDown 0.8s ease-out 0.2s both;
+        }
+
+        .titulo-frases {
+            font-size: 1.5rem;
+            color: #b0e0e6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: slideDown 0.8s ease-out 0.4s both;
+        }
+
+        .frase-container {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(44, 83, 100, 0.2) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-bottom: 20px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        .frase-texto {
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-weight: 500;
+            line-height: 1.6;
+            animation: fadeIn 0.8s ease-in 1s both;
+        }
+
+        .controles-frases {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            animation: fadeIn 1s ease-in 1.2s both;
+        }
+
+        .btn-siguiente {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #0f2027;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-siguiente:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-siguiente:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-volver {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-volver:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-volver:active {
+            transform: translateY(-1px);
+        }
+
+        .contador-frases {
+            color: #b0e0e6;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            opacity: 0.8;
+            animation: fadeIn 1s ease-in 1.2s both;
+        }
+
+        /* Animaciones generales */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+                color: #00d4ff;
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+                color: #00ffff;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .frase-container:hover {
+            animation: pulse 0.6s ease-in-out;
+            border-color: rgba(0, 212, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container-entrada,
+            .container-frases {
+                padding: 40px 25px;
+            }
+
+            .titulo-entrada {
+                font-size: 2rem;
+            }
+
+            .nombre-mostrado {
+                font-size: 1.5rem;
+            }
+
+            .frase-texto {
+                font-size: 1.1rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- VISTA 1: Entrada de nombre -->
+    <div class="vista-entrada" id="vistaEntrada">
+        <div class="container-entrada">
+            <h1 class="titulo-entrada">✨ Motivación</h1>
+            <p class="subtitulo-entrada">Ingresa tu nombre para recibir un mensaje de ánimo especial para ti</p>
+            
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="inputNombre" 
+                    class="input-nombre" 
+                    placeholder="Escribe tu nombre aquí..."
+                    autocomplete="off"
+                >
+                <button class="btn-enter" id="btnEnter">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 2: Frases alentadoras -->
+    <div class="vista-frases hidden" id="vistaFrases">
+        <div class="container-frases">
+            <h1 class="nombre-mostrado" id="nombreMostrado"></h1>
+            <p class="titulo-frases">🌟 Estos son tus mensajes de ánimo 🌟</p>
+            
+            <div class="frase-container">
+                <div class="frase-texto" id="fraseActual"></div>
+            </div>
+
+            <div class="controles-frases">
+                <button class="btn-siguiente" id="btnAnterior">← Anterior</button>
+                <button class="btn-siguiente" id="btnSiguiente">Siguiente →</button>
+                <button class="btn-volver" id="btnVolver">Volver</button>
+            </div>
+
+            <div class="contador-frases">
+                <span id="contador">1</span> de <span id="totalFrases">1</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Frases alentadoras
+        const frases = [
+            "¡Eres más fuerte de lo que crees! Cada día es una nueva oportunidad para brillar.",
+            "Tu potencial es infinito. No dudes en perseguir tus sueños con determinación.",
+            "El éxito no llega por suerte, sino por tu dedicación y esfuerzo. ¡Tú puedes!",
+            "Recuerda que cada fracaso es simplemente un paso más cerca del éxito.",
+            "Tu diferencia es tu fortaleza. El mundo necesita de tu talento especial.",
+            "No importa lo difícil que sea hoy, mañana será una nueva oportunidad de ganar.",
+            "Cree en ti mismo, porque otros ya creen en tu potencial.",
+            "Las adversidades son pruebas que te hacen más fuerte y más sabio.",
+            "Tu valor no depende de lo que otros piensen. ¡Eres increíble tal como eres!",
+            "Cada pequeño paso cuenta. Celebra tus avances, por pequeños que sean."
+        ];
+
+        let indiceActual = 0;
+        let nombrePersona = '';
+
+        // Elementos del DOM
+        const vistaEntrada = document.getElementById('vistaEntrada');
+        const vistaFrases = document.getElementById('vistaFrases');
+        const inputNombre = document.getElementById('inputNombre');
+        const btnEnter = document.getElementById('btnEnter');
+        const btnAnterior = document.getElementById('btnAnterior');
+        const btnSiguiente = document.getElementById('btnSiguiente');
+        const btnVolver = document.getElementById('btnVolver');
+        const fraseActual = document.getElementById('fraseActual');
+        const nombreMostrado = document.getElementById('nombreMostrado');
+        const contador = document.getElementById('contador');
+        const totalFrases = document.getElementById('totalFrases');
+
+        // Actualizar total de frases
+        totalFrases.textContent = frases.length;
+
+        // Evento para el botón Enter
+        btnEnter.addEventListener('click', irAFrases);
+        inputNombre.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                irAFrases();
+            }
+        });
+
+        // Evento para mostrar siguiente frase
+        btnSiguiente.addEventListener('click', () => {
+            indiceActual = (indiceActual + 1) % frases.length;
+            mostrarFrase();
+        });
+
+        // Evento para mostrar frase anterior
+        btnAnterior.addEventListener('click', () => {
+            indiceActual = (indiceActual - 1 + frases.length) % frases.length;
+            mostrarFrase();
+        });
+
+        // Evento para volver a la entrada
+        btnVolver.addEventListener('click', volver);
+
+        function irAFrases() {
+            nombrePersona = inputNombre.value.trim();
+            
+            if (nombrePersona === '') {
+                alert('Por favor, escribe tu nombre antes de continuar.');
+                inputNombre.focus();
+                return;
+            }
+
+            // Ocultar entrada y mostrar frases
+            vistaEntrada.classList.add('hidden');
+            vistaFrases.classList.remove('hidden');
+
+            // Mostrar nombre y primera frase
+            nombreMostrado.textContent = `¡Hola, ${nombrePersona}! 🎉`;
+            indiceActual = 0;
+            mostrarFrase();
+        }
+
+        function mostrarFrase() {
+            fraseActual.textContent = frases[indiceActual];
+            contador.textContent = indiceActual + 1;
+            
+            // Pequeña animación al cambiar frase
+            fraseActual.style.animation = 'none';
+            setTimeout(() => {
+                fraseActual.style.animation = 'fadeIn 0.6s ease-in';
+            }, 10);
+        }
+
+        function volver() {
+            vistaFrases.classList.add('hidden');
+            vistaEntrada.classList.remove('hidden');
+            inputNombre.value = '';
+            inputNombre.focus();
+            indiceActual = 0;
+        }
+
+        // Enfocar el input al cargar
+        window.addEventListener('load', () => {
+            inputNombre.focus();
+        });
+    </script>
+</body>
+</html>
